@@ -627,6 +627,82 @@ padding:.5rem 0;border-bottom:1px dashed var(--line);
 .chart-val{min-width:2.1rem;font-size:.92rem}
 .ko-round{flex-basis:100%}
 }
+/* ---------- 陣容 / 球員統計 / 更多事件 ---------- */
+#page-lineup.active{overflow-y:auto}
+@media (min-width:900px) and (orientation:landscape){
+  #page-lineup.active{overflow-y:auto;padding-right:.15rem}
+  .topbar{gap:.4rem}
+}
+@media (min-width:900px) and (max-width:1280px) and (orientation:landscape){
+  .team-dots{display:none}
+  .tab{padding:.28rem .55rem;font-size:.92rem}
+  .clock{padding:.2rem .55rem;font-size:.92rem}
+}
+@media (min-width:900px) and (max-width:1150px) and (orientation:landscape){
+  #statusChip{display:none}
+  .matchbar button,.phasebar button{padding:.22rem .42rem;font-size:.86rem}
+  .seg button{padding:.22rem .42rem}
+}
+@media (min-width:700px) and (max-width:1100px) and (orientation:portrait){
+  #page-lineup.active{overflow-y:auto;padding-right:.15rem}
+}
+.lineup-grid{display:grid;grid-template-columns:1fr 1fr;gap:.7rem}
+@media (max-width:820px){.lineup-grid{grid-template-columns:1fr}}
+.lineup-team{background:var(--panel);border:1px solid var(--line);border-radius:.65rem;padding:1rem;box-shadow:var(--shadow);min-width:0}
+.lineup-team h2{margin:.1rem 0 .6rem;font-size:1.2rem}
+.lineup-ctl{display:flex;gap:.45rem;flex-wrap:wrap;align-items:center;margin-bottom:.6rem}
+.lineup-ctl select{flex:1 1 10rem;min-width:0}
+.pitch{
+  position:relative;width:100%;max-width:430px;margin:0 auto;aspect-ratio:3/4.1;
+  background:linear-gradient(180deg,#177245,#0f5c36);border:3px solid #e8f5ec;border-radius:.6rem;overflow:hidden;
+}
+.pitch:before{content:"";position:absolute;left:0;right:0;top:50%;border-top:2px solid rgba(255,255,255,.75)}
+.pitch:after{content:"";position:absolute;left:50%;top:50%;width:27%;aspect-ratio:1;border:2px solid rgba(255,255,255,.75);border-radius:50%;transform:translate(-50%,-50%)}
+.pitch .box{position:absolute;left:22%;right:22%;height:13%;border:2px solid rgba(255,255,255,.75)}
+.pitch .box.top{top:0;border-top:none}.pitch .box.bot{bottom:0;border-bottom:none}
+.slot{
+  position:absolute;transform:translate(-50%,-50%);z-index:2;width:4.6rem;min-height:0;
+  padding:.18rem .1rem;border-radius:.55rem;border:2px solid rgba(255,255,255,.85);
+  background:rgba(7,13,26,.82);color:#fff;font-size:.78rem;line-height:1.2;font-weight:800;
+  display:flex;flex-direction:column;align-items:center;gap:.05rem;
+}
+.slot .snum{font-size:1.02rem}
+.slot .sname{max-width:4.4rem;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.slot.empty{opacity:.78;border-style:dashed}
+.slot.fair-warn{border-color:#ffb02e;background:rgba(90,52,0,.92)}
+.bench-list,.minutes-list{line-height:1.85;color:var(--muted)}
+.minutes-list .fair-warn{color:#ffb02e;font-weight:900}
+body.light .minutes-list .fair-warn{color:#8a5200}
+.season-table th button{min-height:1.9rem;padding:.15rem .3rem;border:none;background:transparent;color:var(--muted);font-weight:900}
+.season-table tbody tr{cursor:pointer}
+.season-table tbody tr.sel td{background:rgba(31,122,224,.16)}
+.player-detail{border:1px solid var(--line);border-radius:.55rem;padding:.7rem .85rem;background:var(--panel2);margin-top:.6rem;line-height:1.8}
+.more-events{position:relative}
+.more-events summary{cursor:pointer;font-weight:800;color:var(--muted);padding:.35rem 0;list-style:none}
+.more-events summary::-webkit-details-marker{display:none}
+.more-grid{
+  position:absolute;left:0;right:0;bottom:2.7rem;z-index:30;
+  display:grid;grid-template-columns:repeat(auto-fit,minmax(6.2rem,1fr));gap:.4rem;
+  background:var(--panel);border:1.5px solid var(--line2);border-radius:.6rem;padding:.55rem;box-shadow:var(--shadow);
+}
+.more-grid button{white-space:nowrap}
+.form-grid{display:flex;flex-direction:column;gap:.55rem;margin-bottom:.8rem}
+.form-grid label{display:flex;flex-direction:column;gap:.25rem;font-weight:800;color:var(--muted)}
+.form-grid select,.form-grid input{width:100%}
+.toggle-row{display:flex;gap:.5rem;flex-wrap:wrap;align-items:center;padding:.45rem 0;border-bottom:1px dashed var(--line)}
+.toggle-row:last-child{border-bottom:none}
+.toggle-row .grow{flex:1;min-width:10rem}
+.toggle-btn.on{background:var(--green2);border-color:var(--green2);color:#fff}
+.timer-mode-btn.on{background:var(--purple);border-color:var(--purple);color:#fff}
+/* iPad 一頁：更多事件浮喺符號行右邊，唔增加面板高度 */
+@media (min-width:900px) and (orientation:landscape),
+(min-width:700px) and (max-width:1100px) and (orientation:portrait){
+  .panel{position:relative}
+  .more-events{position:absolute;right:.6rem;bottom:.32rem}
+  .more-events summary{padding:0;font-size:.88rem;white-space:nowrap}
+  .more-grid{bottom:1.9rem;right:0;left:auto;width:min(26rem,92vw)}
+  .symbols-line{padding-right:8.5rem}
+}
 /* ---------- print: report sheet only ---------- */
 @media print{
 @page{size:A4;margin:14mm}
@@ -646,6 +722,7 @@ body.report-open .report-sheet{max-width:none;box-shadow:none;border-radius:0;pa
 <button class="tab active" data-action="tab" data-tab="score">⚽ 比賽記分</button>
 <button class="tab" data-action="tab" data-tab="table">🏆 積分榜</button>
 <button class="tab" data-action="tab" data-tab="schedule">📅 賽程</button>
+<button class="tab" data-action="tab" data-tab="lineup">👥 陣容球員</button>
 <button class="tab" data-action="tab" data-tab="settings">⚙️ 隊名與備份</button>
 </nav>
 <div class="clock" aria-label="目前日期時間">
@@ -689,7 +766,9 @@ body.report-open .report-sheet{max-width:none;box-shadow:none;border-radius:0;pa
 <input id="stoppageInput" type="number" min="0" max="30" step="1" value="0" inputmode="numeric" aria-label="補時分鐘">
 <span>分</span>
 </span>
-<button id="undoBtn" data-action="undo" disabled>↩ 復原</button>
+<button id="undoBtn" data-action="undo" disabled title="復原上一步">↩ 復原</button>
+<button id="redoBtn" data-action="redo" disabled title="重做已復原的一步">↪ 重做</button>
+<button id="timerModeBtn" class="timer-mode-btn" data-action="timer-mode" title="切換倒數／正計時">⬇ 倒數</button>
 <span class="spacer"></span>
 <button class="btn-blue" data-action="fullscreen">⛶ 全螢幕</button>
 <button class="btn-amber" data-action="report">🖨 完場報告</button>
@@ -729,6 +808,7 @@ body.report-open .report-sheet{max-width:none;box-shadow:none;border-radius:0;pa
 <strong>🧾 事件時間軸</strong>
 <span class="badge" id="eventCount">0 件</span>
 <span class="hint">入球／黃紅牌／換人自動記錄分鐘同球員（可跳過）；刪除事件會同步扣回計數同射手榜。</span>
+<button class="btn-small" data-action="event-manual">＋ 補錄事件</button>
 </div>
 <div class="event-list" id="eventList"></div>
 </section>
@@ -792,6 +872,31 @@ body.report-open .report-sheet{max-width:none;box-shadow:none;border-radius:0;pa
 </section>
 </main>
 
+<!-- ============ 陣容與球員頁 ============ -->
+<main class="page" id="page-lineup">
+<section class="card">
+<div class="card-head">
+<h2>👥 陣容＋戰術板（目前場次）</h2>
+<button class="btn-purple" data-action="lineup-png">📸 匯出陣容圖 PNG</button>
+</div>
+<p id="lineupInfo"></p>
+<div class="toggle-row">
+<span class="grow"><strong>公平上場：最低上陣分鐘</strong><br><span class="tpl-desc">未達標球員會以橙色標示（球場位置同上陣時間清單）。0 = 關閉提示。</span></span>
+<span class="threshold-ctl"><input id="minPlayInput" type="number" min="0" max="200" step="1" value="0" inputmode="numeric" aria-label="最低上陣分鐘"><span>分鐘</span></span>
+</div>
+</section>
+<div class="lineup-grid" id="lineupGrid"></div>
+<section class="card">
+<div class="card-head">
+<h2>📈 球員球季統計</h2>
+<button class="btn-teal" data-action="export-player-csv">⬇️ 匯出球員 CSV</button>
+</div>
+<p>只計已按「💾 儲存本場成績」的場次。撳欄名可排序，撳球員睇逐場紀錄。零封：只有該場排在門將（GK）位置的首發球員，在球隊該場無失球時計 1 場；全隊零封場數會在球員紀錄註明。未排陣容的場次，上陣分鐘不計（出場以入球／牌／撲救事件推斷）。</p>
+<div id="seasonBoard"></div>
+<div id="playerDetail"></div>
+</section>
+</main>
+
 <!-- ============ 隊名與備份頁 ============ -->
 <main class="page" id="page-settings">
 <section class="card">
@@ -834,13 +939,20 @@ body.report-open .report-sheet{max-width:none;box-shadow:none;border-radius:0;pa
 <div id="backupArea"></div>
 </section>
 <section class="card">
+<h2>🔔 半場／完場提示</h2>
+<div id="alertSettings"></div>
+<p>提示音用裝置喇叭播放，震動只在支援的裝置生效（iPad 一般不支援震動，會靜默跳過）。</p>
+</section>
+<section class="card">
 <h2>🗺 加強計劃（分階段）</h2>
 <p>以下項目已列入計劃，今次未做，未有功能掣，唔好當已完成：</p>
 <ul class="plan-list">
-<li>繁／简／EN 三語介面、廣東話語音播報入球同完場、提示音設定<span class="tag">分階段 · 未做</span></li>
-<li>隊徽上載、自訂主題色<span class="tag">分階段 · 未做</span></li>
 <li>PWA 加到主畫面、離線使用連安裝教學<span class="tag">分階段 · 未做</span></li>
-<li>QR code 分享網址同賽果圖<span class="tag">分階段 · 未做</span></li>
+<li>繁／简／EN 三語介面<span class="tag">分階段 · 未做</span></li>
+<li>隊徽上載、球衣顏色、自訂主題色<span class="tag">分階段 · 未做</span></li>
+<li>QR code 即時分享比分俾觀眾手機睇（需要後端）<span class="tag">分階段 · 未做</span></li>
+<li>串流直播比分 overlay<span class="tag">分階段 · 未做</span></li>
+<li>廣東話語音播報入球同完場<span class="tag">分階段 · 未做</span></li>
 <li>裁判工具：擲毫、換人牌大字顯示、傷停計時<span class="tag">分階段 · 未做</span></li>
 <li>多人即時睇分（需要後端伺服器同步）<span class="tag">分階段 · 未做</span></li>
 </ul>
@@ -909,6 +1021,28 @@ body.report-open .report-sheet{max-width:none;box-shadow:none;border-radius:0;pa
 </div>
 </div>
 
+<!-- 補錄／改事件 -->
+<div class="modal-back" id="eventFormBack" role="dialog" aria-modal="true" aria-labelledby="eventFormTitle">
+<div class="modal">
+<h3 id="eventFormTitle">＋ 補錄事件</h3>
+<div class="form-grid">
+<label>事件類型<select id="efType"></select></label>
+<label>隊伍<select id="efTeam"></select></label>
+<label>球員（可不揀）<select id="efPlayer"></select></label>
+<label id="efSecondWrap"><span id="efSecondLabel">助攻／換出球員（可不揀）</span><select id="efSecond"></select></label>
+<label>階段<select id="efPhase">
+<option value="1H">上半場</option><option value="2H">下半場</option>
+<option value="ET">加時</option><option value="PEN">12碼大戰</option>
+</select></label>
+<label>分鐘（例：23 或 45+2）<input id="efMinute" type="text" inputmode="numeric" placeholder="例：23 或 45+2"></label>
+</div>
+<div class="btn-row">
+<button data-action="event-form-cancel">取消</button>
+<button class="btn-green" data-action="event-form-save">儲存事件</button>
+</div>
+</div>
+</div>
+
 <!-- 通用選擇彈窗（淘汰賽打和等） -->
 <div class="modal-back" id="choiceBack" role="dialog" aria-modal="true" aria-labelledby="choiceTitle">
 <div class="modal">
@@ -959,15 +1093,46 @@ var COLORS = [
 var PHASES = {"1H":"上半場","2H":"下半場","ET":"加時","PEN":"12碼大戰"};
 var EVENT_TYPES = {
 goal:{icon:"⚽", label:"入球"},
+ownGoal:{icon:"🙈", label:"烏龍球"},
 yellow:{icon:"🟨", label:"黃牌"},
 red:{icon:"🟥", label:"紅牌"},
-sub:{icon:"🔄", label:"換人"}
+sub:{icon:"🔄", label:"換人"},
+shotOnTarget:{icon:"🎯", label:"射門中目標"},
+shotPost:{icon:"🥅", label:"射門中柱"},
+corner:{icon:"🚩", label:"角球"},
+offside:{icon:"🏳️", label:"越位"},
+save:{icon:"🧤", label:"門將撲救"},
+injury:{icon:"🩹", label:"傷出"}
 };
+/* 陣式：每行人數（由後防到前鋒），門將另計 */
+var FORMATIONS = {
+"4-4-2":{size:11, lines:[4,4,2]}, "4-3-3":{size:11, lines:[4,3,3]},
+"3-5-2":{size:11, lines:[3,5,2]}, "4-2-3-1":{size:11, lines:[4,2,3,1]},
+"2-3-1":{size:7, lines:[2,3,1]}, "3-2-1":{size:7, lines:[3,2,1]},
+"2-2-2":{size:7, lines:[2,2,2]},
+"1-2-1":{size:5, lines:[1,2,1]}, "2-1-1":{size:5, lines:[2,1,1]},
+"1-1-2":{size:5, lines:[1,1,2]}
+};
+function formationSlots(name){
+var f=FORMATIONS[name]||FORMATIONS["4-4-2"];
+var slots=[{x:50,y:93,label:"GK"}];
+var labels=["DF","MF","MF","FW"];
+var n=f.lines.length;
+f.lines.forEach(function(count,li){
+var y=n===1?50:78-(li*(62/(n-1||1)));
+for(var i=0;i<count;i++){
+var x=count===1?50:14+i*(72/(count-1));
+slots.push({x:x,y:y,label:li===n-1?"FW":labels[li]});
+}
+});
+return slots;
+}
 function colorHex(id){ for(var i=0;i<COLORS.length;i++) if(COLORS[i].id===id) return COLORS[i].hex; return "#ff8c00";}
 function uid(){ return "id" + Date.now().toString(36) + Math.random().toString(36).slice(2,8);}
 function blankStats(){
 return {yellow:0, red:0, subs:0, penalty:"", shotsA:0, shotsB:0,
-handball:[], foul:[], freeKicks:0};
+handball:[], foul:[], freeKicks:0,
+shotsOnTarget:0, shotsPost:0, corners:0, offsides:0, saves:0, injuries:0};
 }
 function blankMatch(homeId, awayId){
 return {id:uid(), homeId:homeId, awayId:awayId, status:"未賽", saved:false, savedAt:null,
@@ -975,8 +1140,9 @@ score:[0,0], stats:[blankStats(), blankStats()],
 phase:"1H", phaseBaseMin:0, halfScore:null, stoppageMin:0, events:[],
 date:"", time:"", venue:"", round:null,
 koRound:null, koSlot:null, koNextMatchId:null, koNextSide:null, penWinnerId:null,
+lineups:[null,null],
 timer:{durationSec:2700, remainingSec:2700, running:false, endAt:null, state:"idle",
-inStoppage:false, stoppageEndAt:null, stoppageRemainingSec:0}};
+inStoppage:false, stoppageEndAt:null, stoppageRemainingSec:0, mode:"down"}};
 }
 /* 舊資料補新欄位，唔清走用戶資料；匯入資料嚴格清理，防惡意備份注入 */
 function safeId(v){ return (typeof v==="string" && /^[A-Za-z0-9_-]{1,64}$/.test(v)) ? v : uid(); }
@@ -1022,7 +1188,13 @@ function normalizeMatch(m, teamIdMap){
       subs:safeNum(st.subs,0,0,999), penalty:safeStr(st.penalty,100),
       shotsA:safeNum(st.shotsA,0,0,9999), shotsB:safeNum(st.shotsB,0,0,9999),
       handball:safeStrList(st.handball), foul:safeStrList(st.foul),
-      freeKicks:safeNum(st.freeKicks,0,0,9999)
+      freeKicks:safeNum(st.freeKicks,0,0,9999),
+      shotsOnTarget:safeNum(st.shotsOnTarget,0,0,9999),
+      shotsPost:safeNum(st.shotsPost,0,0,9999),
+      corners:safeNum(st.corners,0,0,9999),
+      offsides:safeNum(st.offsides,0,0,9999),
+      saves:safeNum(st.saves,0,0,9999),
+      injuries:safeNum(st.injuries,0,0,9999)
     };
   });
   out.phase=PHASES[m.phase]?m.phase:"1H";
@@ -1039,10 +1211,27 @@ function normalizeMatch(m, teamIdMap){
               playerId:(typeof e.playerId==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(e.playerId))?e.playerId:null,
               playerName:safeStr(e.playerName,60),
               playerNumber:(e.playerNumber==null||e.playerNumber==="")?null:safeNum(e.playerNumber,0,0,999),
+              assistPlayerId:(typeof e.assistPlayerId==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(e.assistPlayerId))?e.assistPlayerId:null,
+              assistName:safeStr(e.assistName,60),
+              assistNumber:(e.assistNumber==null||e.assistNumber==="")?null:safeNum(e.assistNumber,0,0,999),
+              subOutPlayerId:(typeof e.subOutPlayerId==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(e.subOutPlayerId))?e.subOutPlayerId:null,
+              subOutName:safeStr(e.subOutName,60),
+              subOutNumber:(e.subOutNumber==null||e.subOutNumber==="")?null:safeNum(e.subOutNumber,0,0,999),
               phase:PHASES[e.phase]?e.phase:"1H",
               minute:safeStr(e.minute,12)||"—",
               at:isFinite(Number(e.at))?Number(e.at):0};
     });
+  out.lineups=[0,1].map(function(i){
+    var lu=(Array.isArray(m.lineups)&&m.lineups[i]&&typeof m.lineups[i]==="object")?m.lineups[i]:null;
+    if(!lu||!FORMATIONS[lu.formation]) return null;
+    var total=formationSlots(lu.formation).length;
+    var slots=[];
+    for(var k=0;k<total;k++){
+      var v=Array.isArray(lu.slots)?lu.slots[k]:null;
+      slots.push((typeof v==="string"&&/^[A-Za-z0-9_-]{1,64}$/.test(v))?v:null);
+    }
+    return {formation:lu.formation, slots:slots};
+  });
   out.date=/^\d{4}-\d{2}-\d{2}$/.test(m.date||"")?m.date:"";
   out.time=/^\d{2}:\d{2}$/.test(m.time||"")?m.time:"";
   out.venue=safeStr(m.venue,80);
@@ -1056,7 +1245,8 @@ function normalizeMatch(m, teamIdMap){
     state:["idle","running","paused","finished"].indexOf(t.state)>=0?t.state:"idle",
     inStoppage:t.inStoppage===true,
     stoppageEndAt:isFinite(Number(t.stoppageEndAt))&&t.stoppageEndAt?Number(t.stoppageEndAt):null,
-    stoppageRemainingSec:safeNum(t.stoppageRemainingSec,0,0,3600)
+    stoppageRemainingSec:safeNum(t.stoppageRemainingSec,0,0,3600),
+    mode:t.mode==="up"?"up":"down"
   };
   return out;
 }
@@ -1133,6 +1323,11 @@ function normalizeState(s){
     fontScale:[1,1.18,1.4].indexOf(Number(s.fontScale))>=0?Number(s.fontScale):1,
     byes:byes, templates:templates, knockout:knockout,
     yellowThreshold:safeNum(s.yellowThreshold,2,1,10),
+    minPlayMinutes:safeNum(s.minPlayMinutes,0,0,200),
+    settings:{
+      sound:!(s.settings&&s.settings.sound===false),
+      vibrate:!(s.settings&&s.settings.vibrate===false)
+    },
     lastExportAt:safeIso(s.lastExportAt),
     firstSeenAt:safeIso(s.firstSeenAt)||new Date().toISOString()
   };
@@ -1142,7 +1337,8 @@ var t1={id:uid(), name:"第 1 隊", color:"orange", players:[]};
 var t2={id:uid(), name:"第 2 隊", color:"white", players:[]};
 var m=blankMatch(t1.id, t2.id);
 return {teams:[t1,t2], matches:[m], currentMatchId:m.id, theme:"dark", fontScale:1, byes:[],
-templates:[], knockout:null, yellowThreshold:2, lastExportAt:null,
+templates:[], knockout:null, yellowThreshold:2, minPlayMinutes:0,
+settings:{sound:true, vibrate:true}, lastExportAt:null,
 firstSeenAt:new Date().toISOString()};
 }
 var state = loadState();
@@ -1227,13 +1423,26 @@ map[key]={
 playerId:ev.playerId||null, teamId:ev.teamId,
 name:roster?roster.name:(ev.playerName||""),
 number:roster?roster.number:ev.playerNumber,
-goals:0, yellow:0, red:0, subs:0
+goals:0, assists:0, ownGoals:0, yellow:0, red:0, subs:0, saves:0
 };
 }
 if(ev.type==="goal") map[key].goals++;
+else if(ev.type==="ownGoal") map[key].ownGoals++;
 else if(ev.type==="yellow") map[key].yellow++;
 else if(ev.type==="red") map[key].red++;
 else if(ev.type==="sub") map[key].subs++;
+else if(ev.type==="save") map[key].saves++;
+if(ev.assistPlayerId||ev.assistName){
+var akey=(ev.teamId||"")+"|"+(ev.assistPlayerId||ev.assistName);
+if(!map[akey]){
+var aroster=ev.assistPlayerId?findPlayer(ev.teamId,ev.assistPlayerId):null;
+map[akey]={playerId:ev.assistPlayerId||null, teamId:ev.teamId,
+name:aroster?aroster.name:(ev.assistName||""),
+number:aroster?aroster.number:ev.assistNumber,
+goals:0, assists:0, ownGoals:0, yellow:0, red:0, subs:0, saves:0};
+}
+map[akey].assists++;
+}
 });
 });
 return Object.keys(map).map(function(k){return map[k];});
@@ -1258,6 +1467,11 @@ function phaseEndMin(m){ return (m.phaseBaseMin||0)+durationMin(m);}
 /* 計時顯示：正常倒數 mm:ss；補時顯示 45+2 */
 function timerDisplayText(m){
 var t=m.timer;
+if(t.mode==="up"){
+/* 正計時：由階段起點向上數（下半場由 45:00 起），補時繼續數 */
+if(m.phase==="PEN") return fmtTime((m.phaseBaseMin||0)*60);
+return fmtTime((m.phaseBaseMin||0)*60+elapsedSec(m));
+}
 if(t.inStoppage){
 var elapsed=(m.stoppageMin*60)-t.stoppageRemainingSec;
 var plus=Math.floor(Math.max(0,elapsed)/60)+1;
@@ -1316,27 +1530,30 @@ if(m.phase!=="1H" || m.halfScore) return ph+"未開始";
 return "未開始";
 }
 
-/* ================= 復原（多步，記憶體內） ================= */
-var undoStacks={};
-function pushUndo(m){
+/* ================= 復原／重做（多步，記憶體內） ================= */
+var undoStacks={}, redoStacks={};
+function pushUndo(m, keepRedo){
 if(!undoStacks[m.id]) undoStacks[m.id]=[];
 undoStacks[m.id].push(JSON.stringify(m));
 if(undoStacks[m.id].length>30) undoStacks[m.id].shift();
+if(!keepRedo) redoStacks[m.id]=[];
 renderUndoBtn();
 }
 function renderUndoBtn(){
-var m=cur(), btn=$("undoBtn");
+var m=cur(), btn=$("undoBtn"), rbtn=$("redoBtn");
 if(!btn) return;
 var n=(undoStacks[m.id]||[]).length;
 btn.disabled = n===0;
 btn.textContent = n>0? "↩ 復原 ("+n+")": "↩ 復原";
+if(rbtn){
+var rn=(redoStacks[m.id]||[]).length;
+rbtn.disabled = rn===0;
+rbtn.textContent = rn>0? "↪ 重做 ("+rn+")": "↪ 重做";
 }
-function doUndo(){
-var m=cur(), stack=undoStacks[m.id]||[];
-if(!stack.length){ toast("無可復原的操作。"); return;}
-var snap=JSON.parse(stack.pop());
-normalizeMatch(snap);
-/* 復原後計時先暫停，避免舊結束時間戳令時間跳走 */
+}
+function applySnapshot(m, snapJson){
+var snap=normalizeMatch(JSON.parse(snapJson));
+/* 復原／重做後計時先暫停，避免舊結束時間戳令時間跳走 */
 var wasRunning=snap.timer.running;
 if(wasRunning){
 if(snap.timer.inStoppage && snap.timer.stoppageEndAt)
@@ -1348,7 +1565,22 @@ if(snap.timer.state==="running") snap.timer.state="paused";
 }
 state.matches[state.matches.indexOf(m)]=snap;
 save(); renderAll();
-toast(wasRunning? "↩ 已復原上一步，計時已暫停。": "↩ 已復原上一步。");
+return wasRunning;
+}
+function doUndo(){
+var m=cur(), stack=undoStacks[m.id]||[];
+if(!stack.length){ toast("無可復原的操作。"); return;}
+if(!redoStacks[m.id]) redoStacks[m.id]=[];
+redoStacks[m.id].push(JSON.stringify(m));
+var wasRunning=applySnapshot(m, stack.pop());
+toast(wasRunning? "↩ 已復原上一步，計時已暫停（可按「重做」）。": "↩ 已復原上一步（可按「重做」）。");
+}
+function doRedo(){
+var m=cur(), stack=redoStacks[m.id]||[];
+if(!stack.length){ toast("無可重做的操作。"); return;}
+pushUndo(m, true);
+var wasRunning=applySnapshot(m, stack.pop());
+toast(wasRunning? "↪ 已重做，計時已暫停。": "↪ 已重做。");
 }
 
 /* ================= 事件 ================= */
@@ -1357,6 +1589,8 @@ var team=teamById(side===0?m.homeId:m.awayId);
 var ev={
 id:uid(), type:type, teamId:team.id, teamName:team.name,
 playerId:null, playerName:"", playerNumber:null,
+assistPlayerId:null, assistName:"", assistNumber:null,
+subOutPlayerId:null, subOutName:"", subOutNumber:null,
 phase:m.phase, minute:minuteLabel(m), at:Date.now()
 };
 m.events.push(ev);
@@ -1374,25 +1608,82 @@ function eventLine(ev){
 var t=EVENT_TYPES[ev.type]||{icon:"•",label:ev.type};
 var name=ev.teamId? teamById(ev.teamId).name: (ev.teamName||"");
 var player=ev.playerName? " "+playerLabel(ev.playerName,ev.playerNumber): "";
-return ev.minute+" "+t.icon+" "+t.label+" — "+name+player+"（"+(PHASES[ev.phase]||ev.phase)+"）";
+var extra="";
+if(ev.type==="ownGoal") extra="（對方入球）";
+if(ev.assistName) extra+="（助攻 "+playerLabel(ev.assistName,ev.assistNumber)+"）";
+if(ev.type==="sub"){
+var inP=ev.playerName?playerLabel(ev.playerName,ev.playerNumber):"未揀";
+var outP=ev.subOutName?playerLabel(ev.subOutName,ev.subOutNumber):"未揀";
+extra=" 入："+inP+"／出："+outP;
+player="";
+}
+return ev.minute+" "+t.icon+" "+t.label+" — "+name+player+extra+"（"+(PHASES[ev.phase]||ev.phase)+"）";
+}
+/* 同一球員同場兩黃：自動記錄紅牌（兩黃一紅） */
+function checkTwoYellows(m, ev){
+if(ev.type!=="yellow"||!ev.playerId) return false;
+var yellows=m.events.filter(function(e){
+return e.type==="yellow"&&e.playerId===ev.playerId&&e.teamId===ev.teamId;}).length;
+if(yellows<2) return false;
+var alreadyRed=m.events.some(function(e){
+return e.type==="red"&&e.playerId===ev.playerId&&e.teamId===ev.teamId;});
+if(alreadyRed) return false;
+var side=sideOfTeam(m, ev.teamId);
+var red=addEvent(m, side>=0?side:0, "red");
+red.teamId=ev.teamId; red.teamName=ev.teamName;
+red.playerId=ev.playerId; red.playerName=ev.playerName; red.playerNumber=ev.playerNumber;
+red.phase=ev.phase; red.minute=ev.minute;
+if(side>=0) m.stats[side].red++;
+toast("🟨🟨🟥 兩黃一紅："+teamById(ev.teamId).name+" "+
+playerLabel(ev.playerName,ev.playerNumber)+" 同場兩張黃牌，已自動記錄紅牌。");
+return true;
 }
 /* 揀球員彈窗：隊伍未有名單就唔彈，唔阻慢記分；可跳過 */
 var pendingPlayerEvent=null;
-function promptPlayerPicker(m, ev){
+/* mode: player（主角）/ assist（助攻）/ subOut（換出）/ lineup（陣容位置） */
+function promptPlayerPicker(m, ev, mode){
 if(!ev) return;
+mode=mode||"player";
 var team=teamById(ev.teamId);
 if(!team.players||!team.players.length) return;
-pendingPlayerEvent={matchId:m.id, eventId:ev.id};
+pendingPlayerEvent={matchId:m.id, eventId:ev.id, mode:mode};
 var t=EVENT_TYPES[ev.type]||{label:ev.type};
-$("playerTitle").textContent=t.icon+" "+t.label+" — "+team.name+" 揀球員";
-$("playerHint").textContent=(ev.type==="sub"?"邊位球員換入？":"邊位球員？")+
-"揀唔揀都得，跳過之後撳事件旁邊 👤 補得返。";
+var curId=mode==="assist"?ev.assistPlayerId:mode==="subOut"?ev.subOutPlayerId:ev.playerId;
+var title=t.icon+" "+t.label+" — "+team.name;
+var hint="邊位球員？";
+if(mode==="assist"){ title+=" 揀助攻球員"; hint="邊位球員助攻？無助攻就跳過。"; }
+else if(mode==="subOut"){ title+=" 揀換出球員"; hint="邊位球員換出？"; }
+else if(ev.type==="sub"){ title+=" 揀換入球員"; hint="邊位球員換入？揀完再揀換出。"; }
+else if(ev.type==="goal"){ title+=" 揀入球者"; hint="邊位球員入球？揀完可再揀助攻。"; }
+else title+=" 揀球員";
+$("playerTitle").textContent=title;
+$("playerHint").textContent=hint+"揀唔揀都得，跳過之後撳事件旁邊掣補得返。";
 $("playerList").innerHTML=team.players.map(function(p){
 return '<button data-action="player-pick" data-id="'+esc(p.id)+'">'+
 esc(playerLabel(p.name,p.number))+
-(ev.playerId===p.id?" ✓":"")+"</button>";
+(curId===p.id?" ✓":"")+"</button>";
 }).join("")+
-(ev.playerId?'<button data-action="player-clear">✕ 清除已揀球員</button>':"");
+(curId?'<button data-action="player-clear">✕ 清除已揀球員</button>':"");
+$("playerBack").classList.add("open");
+}
+function promptLineupPicker(m, side, slotIdx){
+var team=teamById(side===0?m.homeId:m.awayId);
+if(!team.players||!team.players.length){
+toast("「"+team.name+"」未有球員名單，請先到「⚙️ 隊名與備份」加球員。");
+return;
+}
+var lu=ensureLineup(m, side);
+var slots=formationSlots(lu.formation);
+pendingPlayerEvent={matchId:m.id, mode:"lineup", side:side, slot:slotIdx};
+$("playerTitle").textContent="👥 "+team.name+" "+lu.formation+" — "+slots[slotIdx].label+" 位置揀球員";
+$("playerHint").textContent="揀首發球員；同一球員唔會重複出現在兩個位置（會自動調位）。";
+$("playerList").innerHTML=team.players.map(function(p){
+var at=lu.slots.indexOf(p.id);
+return '<button data-action="player-pick" data-id="'+esc(p.id)+'">'+
+esc(playerLabel(p.name,p.number))+
+(at===slotIdx?" ✓ 目前位置":at>=0?"（已在 "+slots[at].label+"）":"")+"</button>";
+}).join("")+
+(lu.slots[slotIdx]?'<button data-action="player-clear">✕ 清空此位置</button>':"");
 $("playerBack").classList.add("open");
 }
 function closePlayerPicker(){
@@ -1401,22 +1692,43 @@ pendingPlayerEvent=null;
 }
 function assignPlayerToEvent(playerId){
 if(!pendingPlayerEvent) return;
-var m=state.matches.filter(function(x){return x.id===pendingPlayerEvent.matchId;})[0];
+var pend=pendingPlayerEvent;
+var m=state.matches.filter(function(x){return x.id===pend.matchId;})[0];
 if(!m){ closePlayerPicker(); return;}
-var ev=m.events.filter(function(x){return x.id===pendingPlayerEvent.eventId;})[0];
-if(!ev){ closePlayerPicker(); return;}
+if(pend.mode==="lineup"){
 pushUndo(m);
+var lu=ensureLineup(m, pend.side);
 if(playerId){
-var p=findPlayer(ev.teamId, playerId);
-if(!p){ closePlayerPicker(); return;}
-ev.playerId=p.id; ev.playerName=p.name; ev.playerNumber=p.number;
-}else{
-ev.playerId=null; ev.playerName=""; ev.playerNumber=null;
-}
-var evType=ev.type, evTeamId=ev.teamId;
+var other=lu.slots.indexOf(playerId);
+if(other>=0&&other!==pend.slot) lu.slots[other]=lu.slots[pend.slot]||null;
+lu.slots[pend.slot]=playerId;
+}else lu.slots[pend.slot]=null;
 closePlayerPicker();
 save(); renderAll();
-if(playerId&&evType==="yellow"){
+toast(playerId?"👥 陣容已更新。":"位置已清空。");
+return;
+}
+var ev=m.events.filter(function(x){return x.id===pend.eventId;})[0];
+if(!ev){ closePlayerPicker(); return;}
+pushUndo(m);
+var p=playerId?findPlayer(ev.teamId, playerId):null;
+if(playerId&&!p){ closePlayerPicker(); return;}
+if(pend.mode==="assist"){
+ev.assistPlayerId=p?p.id:null; ev.assistName=p?p.name:""; ev.assistNumber=p?p.number:null;
+}else if(pend.mode==="subOut"){
+ev.subOutPlayerId=p?p.id:null; ev.subOutName=p?p.name:""; ev.subOutNumber=p?p.number:null;
+}else{
+ev.playerId=p?p.id:null; ev.playerName=p?p.name:""; ev.playerNumber=p?p.number:null;
+}
+var evType=ev.type, evTeamId=ev.teamId;
+var twoYellows=checkTwoYellows(m, ev);
+closePlayerPicker();
+save(); renderAll();
+/* 連續流程：入球揀完入球者再揀助攻；換人揀完入再揀出 */
+if(pend.mode==="player"&&evType==="goal"){ promptPlayerPicker(m, ev, "assist"); return; }
+if(pend.mode==="player"&&evType==="sub"){ promptPlayerPicker(m, ev, "subOut"); return; }
+if(twoYellows) return;
+if(playerId&&evType==="yellow"&&pend.mode==="player"){
 var th=state.yellowThreshold||2;
 var rec=playerStatsData().filter(function(x){
 return x.teamId===evTeamId&&x.playerId===playerId;})[0];
@@ -1427,6 +1739,15 @@ return;
 }
 }
 toast(playerId?"👤 已記錄球員。":"已清除球員記錄。");
+}
+function skipPlayerPicker(){
+var pend=pendingPlayerEvent;
+if(!pend){ closePlayerPicker(); return;}
+var m=state.matches.filter(function(x){return x.id===pend.matchId;})[0];
+var ev=m?m.events.filter(function(x){return x.id===pend.eventId;})[0]:null;
+closePlayerPicker();
+if(m&&ev&&pend.mode==="player"&&ev.type==="goal") promptPlayerPicker(m, ev, "assist");
+else if(m&&ev&&pend.mode==="player"&&ev.type==="sub") promptPlayerPicker(m, ev, "subOut");
 }
 
 /* ================= 畫面更新 ================= */
@@ -1518,6 +1839,13 @@ $("minInput").value=Math.floor(m.timer.durationSec/60);
 $("secInput").value=m.timer.durationSec%60;
 }
 renderPhaseBar();
+var tmb=$("timerModeBtn");
+if(tmb){
+var up=m.timer.mode==="up";
+tmb.textContent=up?"⬆ 正計時":"⬇ 倒數";
+tmb.classList.toggle("on", up);
+tmb.title=up?"正計時中：由階段起點向上數，撳切換返倒數":"倒數中，撳切換正計時（由 0 向上數）";
+}
 renderFs();
 }
 function renderTimer(){
@@ -1602,6 +1930,16 @@ return ''+
 '<button class="btn-small btn-red" data-action="freekick-clear" data-side="'+side+'">清空</button>'+
 '</div>'+
 '<div class="symbols-line">符號: '+(symParts.length?symParts.join("　"):"無")+"</div>"+
+'<details class="more-events"><summary>＋ 更多事件（中目標／中柱／角球／越位／撲救／傷出／烏龍）</summary>'+
+'<div class="more-grid">'+
+'<button data-action="extra-event" data-side="'+side+'" data-kind="shotOnTarget">🎯 中目標 ('+st.shotsOnTarget+')</button>'+
+'<button data-action="extra-event" data-side="'+side+'" data-kind="shotPost">🥅 中柱 ('+st.shotsPost+')</button>'+
+'<button data-action="extra-event" data-side="'+side+'" data-kind="corner">🚩 角球 ('+st.corners+')</button>'+
+'<button data-action="extra-event" data-side="'+side+'" data-kind="offside">🏳️ 越位 ('+st.offsides+')</button>'+
+'<button data-action="extra-event" data-side="'+side+'" data-kind="save">🧤 撲救 ('+st.saves+')</button>'+
+'<button data-action="extra-event" data-side="'+side+'" data-kind="injury">🩹 傷出 ('+st.injuries+')</button>'+
+'<button data-action="own-goal" data-side="'+side+'" title="烏龍球：對方得分">🙈 烏龍球</button>'+
+"</div></details>"+
 "</div>";
 }
 function renderPanels(){
@@ -1632,8 +1970,14 @@ return '<div class="event-item"><span class="min">'+esc(ev.minute)+'</span>'+
 '<span class="etype">'+t.icon+" "+t.label+'</span>'+
 '<span class="eteam">'+dot+esc(name)+
 (ev.playerName?' <span class="eplayer">'+esc(playerLabel(ev.playerName,ev.playerNumber))+"</span>":"")+
+(ev.assistName?' <span class="eplayer">助攻 '+esc(playerLabel(ev.assistName,ev.assistNumber))+"</span>":"")+
+(ev.subOutName?' <span class="eplayer">出 '+esc(playerLabel(ev.subOutName,ev.subOutNumber))+"</span>":"")+
+(ev.type==="ownGoal"?"（對方入球）":"")+
 " · "+esc(PHASES[ev.phase]||ev.phase)+"</span>"+
 '<button data-action="event-player" data-id="'+esc(ev.id)+'" aria-label="揀或改球員" title="揀／改球員">👤</button>'+
+(ev.type==="goal"?'<button data-action="event-assist" data-id="'+esc(ev.id)+'" aria-label="揀或改助攻球員" title="揀／改助攻">🅰</button>':"")+
+(ev.type==="sub"?'<button data-action="event-subout" data-id="'+esc(ev.id)+'" aria-label="揀或改換出球員" title="揀／改換出">⇄</button>':"")+
+'<button data-action="event-edit" data-id="'+esc(ev.id)+'" aria-label="改事件分鐘" title="改分鐘／階段">✏️</button>'+
 '<button data-action="event-delete" data-id="'+esc(ev.id)+'" aria-label="刪除此事件（同步扣回計數）" title="刪除事件，同步扣回計數">×</button></div>';
 }).join("");
 }
@@ -1711,13 +2055,13 @@ esc(playerLabel(p.name,p.number))+"（黃牌 "+p.yellow+" 張）</li>";
 if(!scorers.length){
 html+='<div class="empty">未有球員入球記錄。<br>先在「⚙️ 隊名與備份」為每隊加球員，入球時揀入球者，射手榜會即時排序。</div>';
 }else{
-html+="<table><thead><tr><th>名次</th><th style='text-align:left'>球員</th><th style='text-align:left'>隊伍</th><th>入球</th><th>黃牌</th><th>紅牌</th></tr></thead><tbody>"+
+html+="<table><thead><tr><th>名次</th><th style='text-align:left'>球員</th><th style='text-align:left'>隊伍</th><th>入球</th><th>助攻</th><th>黃牌</th><th>紅牌</th></tr></thead><tbody>"+
 scorers.map(function(p,i){
 var team=p.teamId?teamById(p.teamId):null;
 return '<tr'+(i===0?' class="top"':"")+'><td>'+(i+1)+
 '</td><td class="team">'+esc(playerLabel(p.name,p.number))+
 '</td><td class="team">'+(team?'<span class="dot" style="background:'+colorHex(team.color)+'"></span> ':"")+
-esc(teamNameOrTBD(p.teamId))+"</td><td><strong>"+p.goals+"</strong></td><td>"+
+esc(teamNameOrTBD(p.teamId))+"</td><td><strong>"+p.goals+"</strong></td><td>"+p.assists+"</td><td>"+
 p.yellow+"</td><td>"+p.red+"</td></tr>";
 }).join("")+"</tbody></table>";
 }
@@ -1735,6 +2079,11 @@ return [
 {label:"入球", v0:m.score[0], v1:m.score[1]},
 {label:"埋門", v0:m.stats[0].shotsA+m.stats[0].shotsB, v1:m.stats[1].shotsA+m.stats[1].shotsB},
 {label:"入球率", v0:rateOf(m,0), v1:rateOf(m,1), suffix:"%", max:100},
+{label:"中目標", v0:m.stats[0].shotsOnTarget, v1:m.stats[1].shotsOnTarget},
+{label:"中柱", v0:m.stats[0].shotsPost, v1:m.stats[1].shotsPost},
+{label:"角球", v0:m.stats[0].corners, v1:m.stats[1].corners},
+{label:"越位", v0:m.stats[0].offsides, v1:m.stats[1].offsides},
+{label:"撲救", v0:m.stats[0].saves, v1:m.stats[1].saves},
 {label:"黃牌", v0:m.stats[0].yellow, v1:m.stats[1].yellow},
 {label:"紅牌", v0:m.stats[0].red, v1:m.stats[1].red},
 {label:"罰球", v0:m.stats[0].freeKicks, v1:m.stats[1].freeKicks}
@@ -2070,6 +2419,345 @@ esc(fmtDateTime(s.at))+"</strong><br><small>"+esc(s.reason||"自動快照")+
 }
 $("backupArea").innerHTML=html;
 }
+/* ================= 陣容 / 上陣時間 / 球員球季統計 ================= */
+function ensureLineup(m, side){
+if(!m.lineups) m.lineups=[null,null];
+if(m.lineups[side]&&FORMATIONS[m.lineups[side].formation]){
+var team=teamById(side===0?m.homeId:m.awayId);
+var valid={};
+(team.players||[]).forEach(function(p){valid[p.id]=true;});
+m.lineups[side].slots=m.lineups[side].slots.map(function(id){
+return id&&valid[id]?id:null;});
+return m.lineups[side];
+}
+/* 預設跟上一場同一隊的陣容 */
+var teamId=side===0?m.homeId:m.awayId;
+var idx=state.matches.indexOf(m);
+var order=state.matches.slice(0,idx).reverse()
+.concat(state.matches.slice(idx+1).reverse());
+for(var i=0;i<order.length;i++){
+var om=order[i], os=sideOfTeam(om, teamId);
+if(os>=0&&om.lineups&&om.lineups[os]&&FORMATIONS[om.lineups[os].formation]){
+var src=om.lineups[os];
+m.lineups[side]={formation:src.formation, slots:src.slots.slice()};
+return ensureLineup(m, side);
+}
+}
+var total=formationSlots("4-4-2").length, slots=[];
+for(var k=0;k<total;k++) slots.push(null);
+m.lineups[side]={formation:"4-4-2", slots:slots};
+return m.lineups[side];
+}
+function matchMinuteFloat(m){
+if(m.phase==="PEN") return Math.max(90,(m.phaseBaseMin||0));
+var t=m.timer;
+if(m.saved||t.state==="finished"){
+var end=(m.phaseBaseMin||0)+durationMin(m);
+if(m.saved&&m.stoppageMin) end+=m.stoppageMin;
+var maxEv=m.events.reduce(function(a,ev){
+var n=minuteNumber(ev); return n!=null?Math.max(a,n):a;},0);
+return Math.max(end,maxEv);
+}
+return (m.phaseBaseMin||0)+elapsedSec(m)/60;
+}
+/* 每位球員本場上陣分鐘：首發由 0 起，換入起計，換出／紅牌停計 */
+function playingMinutes(m, side){
+var teamId=side===0?m.homeId:m.awayId;
+var team=teamById(teamId);
+var nowMin=matchMinuteFloat(m);
+var open={}, mins={}, appeared={};
+function start(id, at){ if(id&&open[id]==null){open[id]=at; appeared[id]=true;} }
+function stop(id, at){
+if(id&&open[id]!=null){ mins[id]=(mins[id]||0)+Math.max(0,at-open[id]); delete open[id]; }
+}
+var lu=m.lineups&&m.lineups[side];
+var hasLineup=!!(lu&&lu.slots.some(function(id){return id;}));
+if(hasLineup) lu.slots.forEach(function(id){ if(id) start(id,0); });
+m.events.forEach(function(ev){
+if(ev.teamId!==teamId) return;
+var at=minuteNumber(ev);
+if(at==null) at=nowMin;
+if(ev.type==="sub"){
+if(ev.subOutPlayerId) stop(ev.subOutPlayerId, at);
+if(ev.playerId) start(ev.playerId, at);
+}else if(ev.type==="red"){
+if(ev.playerId) stop(ev.playerId, at);
+}
+});
+Object.keys(open).forEach(function(id){ stop(id, nowMin); });
+var out={};
+(team.players||[]).forEach(function(p){
+out[p.id]={player:p, minutes:Math.round(mins[p.id]||0),
+appeared:!!appeared[p.id], starter:hasLineup&&lu.slots.indexOf(p.id)>=0};
+});
+return {byId:out, hasLineup:hasLineup, nowMin:nowMin};
+}
+function seasonStatsData(){
+var map={};
+function rec(teamId, playerId, name, number){
+var key=teamId+"|"+(playerId||name);
+if(!map[key]){
+var roster=playerId?findPlayer(teamId,playerId):null;
+map[key]={key:key, teamId:teamId, playerId:playerId||null,
+name:roster?roster.name:(name||""), number:roster?roster.number:number,
+apps:0, minutes:0, goals:0, assists:0, ownGoals:0,
+yellow:0, red:0, saves:0, cleanSheets:0, teamCleanSheets:0, matches:[]};
+}
+return map[key];
+}
+state.teams.forEach(function(t){
+(t.players||[]).forEach(function(p){ rec(t.id,p.id,p.name,p.number); });
+});
+state.matches.forEach(function(m,mi){
+if(!m.saved||!m.homeId||!m.awayId) return;
+[0,1].forEach(function(side){
+var teamId=side===0?m.homeId:m.awayId;
+var conceded=m.score[1-side];
+var pm=playingMinutes(m, side);
+var lu=m.lineups&&m.lineups[side];
+var gkId=lu&&lu.slots?lu.slots[0]:null;
+var seen={};
+function touch(r){
+if(!seen[r.key]){
+var lineObj={idx:mi, match:m, side:side, minutes:0,
+goals:0, assists:0, yellow:0, red:0, saves:0, ownGoals:0,
+cleanSheet:false, teamCleanSheet:conceded===0, countedApp:false};
+seen[r.key]=lineObj;
+r.matches.push(lineObj);
+if(conceded===0) r.teamCleanSheets++;
+}
+return seen[r.key];
+}
+Object.keys(pm.byId).forEach(function(pid){
+var info=pm.byId[pid];
+if(info.appeared){
+var r=rec(teamId,pid,info.player.name,info.player.number);
+var line=touch(r);
+r.apps++; r.minutes+=info.minutes; line.minutes=info.minutes;
+if(conceded===0&&gkId===pid){ r.cleanSheets++; line.cleanSheet=true; }
+}
+});
+m.events.forEach(function(ev){
+if(ev.teamId!==teamId) return;
+if(ev.playerId||ev.playerName){
+var r=rec(teamId,ev.playerId,ev.playerName,ev.playerNumber);
+var line=touch(r);
+if(!seen[r.key].countedApp&&
+!(ev.playerId&&pm.byId[ev.playerId]&&pm.byId[ev.playerId].appeared)){
+/* 未在首發／換入名單但有事件：以事件推斷出場（只計一次） */
+seen[r.key].countedApp=true; r.apps++;
+}
+if(ev.type==="goal"){r.goals++;line.goals++;}
+else if(ev.type==="ownGoal"){r.ownGoals++;line.ownGoals++;}
+else if(ev.type==="yellow"){r.yellow++;line.yellow++;}
+else if(ev.type==="red"){r.red++;line.red++;}
+else if(ev.type==="save"){r.saves++;line.saves++;}
+}
+if(ev.assistPlayerId||ev.assistName){
+var ar=rec(teamId,ev.assistPlayerId,ev.assistName,ev.assistNumber);
+var aline=touch(ar);
+if(!seen[ar.key].countedApp&&
+!(ev.assistPlayerId&&pm.byId[ev.assistPlayerId]&&pm.byId[ev.assistPlayerId].appeared)){
+seen[ar.key].countedApp=true; ar.apps++;
+}
+ar.assists++; aline.assists++;
+}
+});
+});
+});
+return Object.keys(map).map(function(k){return map[k];});
+}
+var seasonSort={key:"goals", dir:-1};
+var seasonSelected=null;
+function renderLineup(){
+var m=cur(), idx=state.matches.indexOf(m);
+$("lineupInfo").textContent="場次 "+(idx+1)+"："+teamNameOrTBD(m.homeId)+" VS "+
+teamNameOrTBD(m.awayId)+"（"+PHASES[m.phase]+" · "+statusText(m)+
+"）。陣容按場次儲存，撳球場位置揀球員；新場次預設跟上一場同一隊陣容。換人時揀入／出球員，上陣分鐘自動計。";
+if(document.activeElement!==$("minPlayInput"))
+$("minPlayInput").value=state.minPlayMinutes||0;
+$("lineupGrid").innerHTML=[0,1].map(function(side){
+var team=teamById(side===0?m.homeId:m.awayId);
+var lu=ensureLineup(m, side);
+var slots=formationSlots(lu.formation);
+var pm=playingMinutes(m, side);
+var threshold=state.minPlayMinutes||0;
+var started=matchMinuteFloat(m)>0||m.saved;
+function fairWarn(pid){
+return threshold>0&&started&&pid&&pm.byId[pid]&&pm.byId[pid].minutes<threshold;
+}
+var opts=[11,7,5].map(function(size){
+return '<optgroup label="'+size+' 人制">'+
+Object.keys(FORMATIONS).filter(function(n){return FORMATIONS[n].size===size;})
+.map(function(n){
+return '<option value="'+n+'"'+(n===lu.formation?" selected":"")+">"+n+"</option>";
+}).join("")+"</optgroup>";
+}).join("");
+var pitch='<div class="pitch"><span class="box top"></span><span class="box bot"></span>'+
+slots.map(function(s,i){
+var pid=lu.slots[i];
+var p=pid?findPlayer(team.id,pid):null;
+return '<button class="slot'+(p?"":" empty")+(fairWarn(pid)?" fair-warn":"")+
+'" style="left:'+s.x+"%;top:"+s.y+'%" data-action="lineup-slot" data-side="'+side+
+'" data-slot="'+i+'" aria-label="'+esc(team.name)+" "+s.label+' 位置">'+
+'<span class="snum">'+(p?(p.number!=null?"#"+p.number:"•"):s.label)+"</span>"+
+'<span class="sname">'+(p?esc(p.name):"未揀")+"</span>"+
+(p&&pm.byId[pid]?'<span>'+pm.byId[pid].minutes+" 分</span>":"")+"</button>";
+}).join("")+"</div>";
+var starters=lu.slots.filter(function(id){return id;})
+.map(function(id){return findPlayer(team.id,id);}).filter(Boolean);
+var bench=(team.players||[]).filter(function(p){return lu.slots.indexOf(p.id)<0;});
+var minutesHtml=(team.players||[]).length
+? '<div class="minutes-list"><strong>上陣時間（本場，即時）：</strong><br>'+
+(team.players||[]).map(function(p){
+var info=pm.byId[p.id]||{minutes:0,appeared:false,starter:false};
+var warn=fairWarn(p.id);
+return '<span class="'+(warn?"fair-warn":"")+'">'+
+esc(playerLabel(p.name,p.number))+" "+info.minutes+" 分"+
+(info.starter?"（首發）":info.appeared?"（後備入替）":"（未上陣）")+
+(warn?" ⚠️ 未達 "+threshold+" 分":"")+"</span>";
+}).join("<br>")+"</div>"
+: "<p>未有球員名單，請先到「⚙️ 隊名與備份」加球員。</p>";
+return '<section class="lineup-team"><h2><span class="dot" style="background:'+
+colorHex(team.color)+'"></span> '+esc(team.name)+"</h2>"+
+'<div class="lineup-ctl"><label for="formation-'+side+'"><strong>陣式</strong></label>'+
+'<select id="formation-'+side+'" class="formation-select" data-side="'+side+
+'" aria-label="'+esc(team.name)+' 陣式">'+opts+"</select>"+
+'<span class="badge">首發 '+starters.length+" / "+slots.length+"</span></div>"+
+pitch+
+'<p class="bench-list"><strong>首發：</strong>'+
+(starters.length?starters.map(function(p){return esc(playerLabel(p.name,p.number));}).join("、"):"未揀")+
+"<br><strong>後備：</strong>"+
+(bench.length?bench.map(function(p){return esc(playerLabel(p.name,p.number));}).join("、"):"無")+"</p>"+
+minutesHtml+"</section>";
+}).join("");
+renderSeason();
+}
+function renderSeason(){
+var data=seasonStatsData();
+var cols=[
+{key:"name",label:"球員"},{key:"team",label:"隊伍"},
+{key:"apps",label:"出場"},{key:"minutes",label:"分鐘"},
+{key:"goals",label:"入球"},{key:"assists",label:"助攻"},
+{key:"yellow",label:"黃牌"},{key:"red",label:"紅牌"},
+{key:"saves",label:"撲救"},{key:"cleanSheets",label:"零封"}
+];
+data.sort(function(a,b){
+var k=seasonSort.key, va, vb;
+if(k==="name"){va=a.name;vb=b.name;}
+else if(k==="team"){va=teamNameOrTBD(a.teamId);vb=teamNameOrTBD(b.teamId);}
+else{va=a[k];vb=b[k];}
+var cmp=(typeof va==="string")?va.localeCompare(vb,"zh-Hant"):va-vb;
+return cmp*seasonSort.dir||b.goals-a.goals||a.name.localeCompare(b.name,"zh-Hant");
+});
+if(!data.length){
+$("seasonBoard").innerHTML='<div class="empty">未有球員。先到「⚙️ 隊名與備份」加球員，完場儲存後球季統計會即時計算。</div>';
+$("playerDetail").innerHTML="";
+return;
+}
+$("seasonBoard").innerHTML='<table class="season-table"><thead><tr>'+
+cols.map(function(c){
+var arrow=seasonSort.key===c.key?(seasonSort.dir<0?" ▼":" ▲"):"";
+return '<th'+(c.key==="name"||c.key==="team"?' style="text-align:left"':"")+
+'><button data-action="season-sort" data-key="'+c.key+'" title="按'+c.label+'排序">'+
+c.label+arrow+"</button></th>";
+}).join("")+"</tr></thead><tbody>"+
+data.map(function(p){
+var team=teamById(p.teamId);
+return '<tr data-action="season-player" data-key="'+esc(p.key)+'"'+
+(seasonSelected===p.key?' class="sel"':"")+' title="撳睇逐場紀錄">'+
+'<td class="team">'+esc(playerLabel(p.name,p.number))+"</td>"+
+'<td class="team"><span class="dot" style="background:'+colorHex(team.color)+'"></span> '+
+esc(team.name)+"</td><td>"+p.apps+"</td><td>"+p.minutes+"</td><td><strong>"+
+p.goals+"</strong></td><td>"+p.assists+"</td><td>"+p.yellow+"</td><td>"+p.red+
+"</td><td>"+p.saves+"</td><td>"+p.cleanSheets+"</td></tr>";
+}).join("")+"</tbody></table>";
+var sel=data.filter(function(p){return p.key===seasonSelected;})[0];
+if(!sel){ $("playerDetail").innerHTML=""; return; }
+$("playerDetail").innerHTML='<div class="player-detail"><strong>'+
+esc(teamNameOrTBD(sel.teamId))+" "+esc(playerLabel(sel.name,sel.number))+
+"</strong>：出場 "+sel.apps+"、上陣 "+sel.minutes+" 分鐘、入球 "+sel.goals+
+"、助攻 "+sel.assists+"、烏龍 "+sel.ownGoals+"、黃牌 "+sel.yellow+"、紅牌 "+sel.red+
+"、撲救 "+sel.saves+"、門將零封 "+sel.cleanSheets+" 場（全隊零封 "+sel.teamCleanSheets+" 場）"+
+(sel.matches.length?"<br>"+sel.matches.map(function(line){
+var mm=line.match;
+return "場次 "+(line.idx+1)+" "+esc(teamNameOrTBD(mm.homeId))+" "+mm.score[0]+
+" - "+mm.score[1]+" "+esc(teamNameOrTBD(mm.awayId))+"："+line.minutes+" 分鐘"+
+(line.goals?"、入球 "+line.goals:"")+(line.assists?"、助攻 "+line.assists:"")+
+(line.ownGoals?"、烏龍 "+line.ownGoals:"")+
+(line.yellow?"、黃牌 "+line.yellow:"")+(line.red?"、紅牌 "+line.red:"")+
+(line.saves?"、撲救 "+line.saves:"")+(line.cleanSheet?"、🧤 零封":"");
+}).join("<br>"):"<br>未有已儲存場次紀錄。")+"</div>";
+}
+function exportPlayerCSV(){
+var data=seasonStatsData().sort(function(a,b){
+return b.goals-a.goals||b.assists-a.assists||a.name.localeCompare(b.name,"zh-Hant");});
+function q(v){
+v=String(v==null?"":v);
+return /[",\n]/.test(v)?'"'+v.replace(/"/g,'""')+'"':v;
+}
+var lines=["球員,號碼,隊伍,出場,上陣分鐘,入球,助攻,烏龍球,黃牌,紅牌,撲救,門將零封,全隊零封"];
+data.forEach(function(p){
+lines.push([q(p.name),p.number==null?"":p.number,q(teamNameOrTBD(p.teamId)),
+p.apps,p.minutes,p.goals,p.assists,p.ownGoals,p.yellow,p.red,p.saves,
+p.cleanSheets,p.teamCleanSheets].join(","));
+});
+download("球員球季統計-"+dateStamp()+".csv",
+new Blob(["\ufeff"+lines.join("\r\n")],{type:"text/csv;charset=utf-8"}));
+toast("⬇️ 球員球季統計 CSV 已下載（只計已儲存場次）。");
+}
+function exportLineupPNG(){
+var m=cur();
+var c=document.createElement("canvas"); c.width=1600; c.height=1180;
+var x=c.getContext("2d");
+x.fillStyle="#0b1220"; x.fillRect(0,0,c.width,c.height);
+x.textAlign="center"; x.fillStyle="#f2f5fb";
+x.font="900 52px sans-serif";
+x.fillText(teamNameOrTBD(m.homeId)+" VS "+teamNameOrTBD(m.awayId)+" 陣容",800,76);
+[0,1].forEach(function(side){
+var team=teamById(side===0?m.homeId:m.awayId);
+var lu=ensureLineup(m, side);
+var slots=formationSlots(lu.formation);
+var px=side===0?70:830, py=130, pw=700, ph=940;
+x.fillStyle="#177245"; x.fillRect(px,py,pw,ph);
+x.strokeStyle="#e8f5ec"; x.lineWidth=4; x.strokeRect(px,py,pw,ph);
+x.beginPath(); x.moveTo(px,py+ph/2); x.lineTo(px+pw,py+ph/2); x.stroke();
+x.beginPath(); x.arc(px+pw/2,py+ph/2,95,0,Math.PI*2); x.stroke();
+x.strokeRect(px+pw*0.22,py,pw*0.56,ph*0.13);
+x.strokeRect(px+pw*0.22,py+ph*0.87,pw*0.56,ph*0.13);
+x.fillStyle="#fff"; x.font="900 44px sans-serif";
+x.fillText(team.name+"（"+lu.formation+"）",px+pw/2,py-18);
+slots.forEach(function(s,i){
+var cx=px+s.x/100*pw, cy=py+s.y/100*ph;
+var pid=lu.slots[i];
+var p=pid?findPlayer(team.id,pid):null;
+x.beginPath(); x.arc(cx,cy,42,0,Math.PI*2);
+x.fillStyle=p?colorHex(team.color):"rgba(7,13,26,.75)"; x.fill();
+x.strokeStyle="#fff"; x.lineWidth=3; x.stroke();
+x.fillStyle=(p&&team.color==="white")?"#111":"#fff";
+x.font="900 34px sans-serif";
+x.fillText(p?(p.number!=null?String(p.number):"•"):s.label,cx,cy+12);
+x.fillStyle="#fff"; x.font="700 30px sans-serif";
+x.fillText(p?p.name:"未揀",cx,cy+72);
+});
+});
+c.toBlob(function(blob){
+if(blob){ download("陣容圖-"+dateStamp()+".png", blob); toast("📸 陣容圖 PNG 已下載，可分享俾球員／家長。");}
+},"image/png");
+}
+function renderAlertSettings(){
+var s=state.settings||{sound:true,vibrate:true};
+$("alertSettings").innerHTML=
+'<div class="toggle-row"><span class="grow"><strong>🔔 提示音</strong><br>'+
+'<span class="tpl-desc">半場／完場／進入補時時響鈴。</span></span>'+
+'<button class="toggle-btn'+(s.sound?" on":"")+'" data-action="toggle-sound">'+
+(s.sound?"開":"關")+"</button></div>"+
+'<div class="toggle-row"><span class="grow"><strong>📳 震動</strong><br>'+
+'<span class="tpl-desc">半場／完場時震動（裝置支援先有效）。</span></span>'+
+'<button class="toggle-btn'+(s.vibrate?" on":"")+'" data-action="toggle-vibrate">'+
+(s.vibrate?"開":"關")+"</button></div>";
+}
+
 function renderMatchArea(){
 renderMatchSelect(); renderBoard(); renderPanels(); renderTimeline();
 }
@@ -2080,7 +2768,9 @@ renderStandings();
 renderShooter();
 renderStatsChart();
 renderSchedule();
+renderLineup();
 renderSettings();
+renderAlertSettings();
 }
 
 /* ================= 全螢幕記分牌 ================= */
@@ -2145,6 +2835,7 @@ if(audioCtx.state==="suspended") audioCtx.resume();
 }catch(e){}
 }
 function beep(times){
+if(state.settings&&state.settings.sound===false) return;
 ensureAudio();
 if(!audioCtx) return;
 try{
@@ -2166,6 +2857,9 @@ finishTimerState(m);
 save(); renderAll();
 if(!silent){
 beep(3);
+if((!state.settings||state.settings.vibrate!==false)&&navigator.vibrate){
+try{ navigator.vibrate([220,120,220,120,420]);}catch(e){}
+}
 if(m.phase==="1H")
 toast("⏰ 上半場完！半場比分 "+m.score[0]+" - "+m.score[1]+"。切換「下半場」會自動記錄，可按「換邊」。");
 else
@@ -2276,6 +2970,7 @@ pushUndo(m);
 var tmpId=m.homeId; m.homeId=m.awayId; m.awayId=tmpId;
 m.score=[m.score[1], m.score[0]];
 m.stats=[m.stats[1], m.stats[0]];
+if(m.lineups) m.lineups=[m.lineups[1], m.lineups[0]];
 if(m.halfScore) m.halfScore=[m.halfScore[1], m.halfScore[0]];
 save(); renderAll();
 toast("⇄ 已換邊：左邊 "+teamById(m.homeId).name+"、右邊 "+teamById(m.awayId).name+"，比分統計跟隊走。");
@@ -2535,7 +3230,9 @@ return [
 " 埋門次數: A "+st.shotsA+"、B "+st.shotsB+"（合共 "+(st.shotsA+st.shotsB)+"）",
 " 手球罰球符號: "+(st.handball.length?st.handball.join("、"):"無"),
 " 犯規罰球符號: "+(st.foul.length?st.foul.join("、"):"無"),
-" 罰球次數: "+st.freeKicks+" 次"
+" 罰球次數: "+st.freeKicks+" 次",
+" 中目標: "+st.shotsOnTarget+"　中柱: "+st.shotsPost+"　角球: "+st.corners+
+"　越位: "+st.offsides+"　撲救: "+st.saves+"　傷出: "+st.injuries
 ].join("\n");
 }
 function matchText(m, idx){
@@ -2555,7 +3252,18 @@ m.events.length?m.events.map(function(ev){return " "+eventLine(ev);}).join("\n")
 "",
 sideText(m,0),
 "",
-sideText(m,1)
+sideText(m,1),
+"",
+"上陣時間:",
+[0,1].map(function(side){
+var pm=playingMinutes(m, side);
+var names=Object.keys(pm.byId).map(function(pid){return pm.byId[pid];})
+.filter(function(info){return info.appeared||info.minutes>0;})
+.map(function(info){
+return playerLabel(info.player.name,info.player.number)+" "+info.minutes+" 分";});
+return "【"+teamNameOrTBD(side===0?m.homeId:m.awayId)+"】"+
+(names.length?names.join("、"):"未排陣容／未有換人記錄");
+}).join("\n")
 ];
 return lines.join("\n");
 }
@@ -2580,6 +3288,9 @@ lines.push("");
 lines.push("黃牌 "+m.stats[0].yellow+"-"+m.stats[1].yellow+
 "｜紅牌 "+m.stats[0].red+"-"+m.stats[1].red+
 "｜埋門 "+(m.stats[0].shotsA+m.stats[0].shotsB)+"-"+(m.stats[1].shotsA+m.stats[1].shotsB)+
+"｜中目標 "+m.stats[0].shotsOnTarget+"-"+m.stats[1].shotsOnTarget+
+"｜角球 "+m.stats[0].corners+"-"+m.stats[1].corners+
+"｜撲救 "+m.stats[0].saves+"-"+m.stats[1].saves+
 "｜罰球 "+m.stats[0].freeKicks+"-"+m.stats[1].freeKicks);
 return lines.join("\n");
 }
@@ -2627,11 +3338,34 @@ var evHtml=m.events.length
 m.events.map(function(ev){
 var t=EVENT_TYPES[ev.type]||{icon:"•",label:ev.type};
 var name=ev.teamId?teamById(ev.teamId).name:(ev.teamName||"");
+var who=ev.playerName?playerLabel(ev.playerName,ev.playerNumber):"—";
+if(ev.assistName) who+="（助攻 "+playerLabel(ev.assistName,ev.assistNumber)+"）";
+if(ev.type==="sub") who="入："+who+"／出："+(ev.subOutName?playerLabel(ev.subOutName,ev.subOutNumber):"未揀");
+if(ev.type==="ownGoal") who+="（對方入球）";
 return "<tr><td>"+esc(ev.minute)+"</td><td>"+esc(PHASES[ev.phase]||ev.phase)+
 "</td><td>"+t.icon+" "+t.label+"</td><td class='l'>"+esc(name)+
-"</td><td class='l'>"+esc(ev.playerName?playerLabel(ev.playerName,ev.playerNumber):"—")+"</td></tr>";
+"</td><td class='l'>"+esc(who)+"</td></tr>";
 }).join("")+"</tbody></table>"
 : "<p>無事件記錄。</p>";
+var minutesHtml=[0,1].map(function(side){
+var team=side===0?home:away;
+var lu=m.lineups&&m.lineups[side];
+var pm=playingMinutes(m, side);
+var rows=Object.keys(pm.byId).map(function(pid){return pm.byId[pid];})
+.filter(function(info){return info.appeared||info.minutes>0;})
+.sort(function(a,b){return b.minutes-a.minutes;});
+return "<h3 style='margin:.7rem 0 .35rem'>"+esc(team.name)+
+(lu?"（"+esc(lu.formation)+"）":"")+"</h3>"+
+(rows.length
+? "<table><thead><tr><th class='l'>球員</th><th>上陣分鐘</th><th>身份</th></tr></thead><tbody>"+
+rows.map(function(info){
+var warn=(state.minPlayMinutes||0)>0&&info.minutes<state.minPlayMinutes;
+return "<tr><td class='l'>"+esc(playerLabel(info.player.name,info.player.number))+
+(warn?" ⚠️ 未達最低 "+state.minPlayMinutes+" 分":"")+"</td><td>"+info.minutes+
+"</td><td>"+(info.starter?"首發":"後備入替")+"</td></tr>";
+}).join("")+"</tbody></table>"
+: "<p>未排陣容／未有換人記錄。</p>");
+}).join("");
 $("reportSheet").innerHTML=
 "<h1>足球比賽完場報告</h1>"+
 "<div class='r-sub'>場次 "+(idx+1)+(m.koRound?"（淘汰賽"+KO_ROUNDS[m.koRound]+"）":m.round?"（第 "+m.round+" 輪）":"")+
@@ -2655,6 +3389,12 @@ m.stats[1].shotsA+" / "+m.stats[1].shotsB)+
 statRow("手球罰球符號", esc(m.stats[0].handball.join("、")||"無"), esc(m.stats[1].handball.join("、")||"無"))+
 statRow("犯規罰球符號", esc(m.stats[0].foul.join("、")||"無"), esc(m.stats[1].foul.join("、")||"無"))+
 statRow("罰球次數", m.stats[0].freeKicks, m.stats[1].freeKicks)+
+statRow("射門中目標 / 中柱", m.stats[0].shotsOnTarget+" / "+m.stats[0].shotsPost,
+m.stats[1].shotsOnTarget+" / "+m.stats[1].shotsPost)+
+statRow("角球 / 越位", m.stats[0].corners+" / "+m.stats[0].offsides,
+m.stats[1].corners+" / "+m.stats[1].offsides)+
+statRow("門將撲救 / 傷出", m.stats[0].saves+" / "+m.stats[0].injuries,
+m.stats[1].saves+" / "+m.stats[1].injuries)+
 "</tbody></table>"+
 "<h2>統計對比圖</h2>"+
 "<table><thead><tr><th style='text-align:right'>"+esc(home.name)+
@@ -2663,6 +3403,7 @@ chartBarsHTML(m,true)+
 "</tbody></table>"+
 (m.penWinnerId?"<p style='text-align:center;font-weight:900'>12碼勝方晉級："+
 esc(teamNameOrTBD(m.penWinnerId))+"</p>":"")+
+"<h2>陣容與上陣時間</h2>"+minutesHtml+
 "<div class='sig-row'>"+
 "<div class='sig'><div class='line'></div><div class='cap'>裁判簽名</div></div>"+
 "<div class='sig'><div class='line'></div><div class='cap'>"+esc(home.name)+" 領隊簽名</div></div>"+
@@ -2679,7 +3420,7 @@ $("reportBack").classList.remove("open");
 function exportPNG(){
 var m=cur(), home=teamById(m.homeId), away=teamById(m.awayId);
 var evH=m.events.length?90+m.events.length*46:60;
-var c=document.createElement("canvas"); c.width=1600; c.height=1024+evH;
+var c=document.createElement("canvas"); c.width=1600; c.height=1090+evH;
 var x=c.getContext("2d");
 x.fillStyle="#0b1220"; x.fillRect(0,0,c.width,c.height);
 x.strokeStyle="#26334d"; x.lineWidth=3; x.strokeRect(24,24,1552,c.height-48);
@@ -2717,8 +3458,9 @@ var st=m.stats[side], pc=penaltyCount(st.penalty), cx=side===0?360:1240;
 x.fillText("黃牌 "+st.yellow+"　紅牌 "+st.red+"　換人 "+st.subs, cx, 790);
 x.fillText("埋門 A "+st.shotsA+" / B "+st.shotsB+"　罰球 "+st.freeKicks+" 次", cx, 855);
 x.fillText("12碼: "+(st.penalty||"無")+" ("+pc.goals+"/"+pc.total+")", cx, 920);
+x.fillText("中目標 "+st.shotsOnTarget+"　角球 "+st.corners+"　撲救 "+st.saves, cx, 985);
 });
-var y=990;
+var y=1056;
 x.fillStyle="#ffb02e"; x.font="800 40px sans-serif"; x.textAlign="left";
 x.fillText("🧾 事件時間軸",120,y); y+=52;
 x.fillStyle="#e6edf9"; x.font="400 36px sans-serif";
@@ -2734,7 +3476,7 @@ function switchTab(name){
 document.querySelectorAll(".tab").forEach(function(b){
 b.classList.toggle("active", b.dataset.tab===name);
 });
-["score","table","schedule","settings"].forEach(function(p){
+["score","table","schedule","lineup","settings"].forEach(function(p){
 $("page-"+p).classList.toggle("active", p===name);
 });
 window.scrollTo(0,0);
@@ -2753,7 +3495,7 @@ confirmBox("刪除場次",
 "刪除", function(){
 takeSnapshot("刪除場次前："+teamNameOrTBD(m.homeId)+" VS "+teamNameOrTBD(m.awayId));
 state.matches.splice(idx,1);
-delete undoStacks[id];
+delete undoStacks[id]; delete redoStacks[id];
 if(!state.matches.length)
 state.matches.push(blankMatch(state.teams[0].id, state.teams[1].id));
 if(state.currentMatchId===id){
@@ -2762,6 +3504,131 @@ state.currentMatchId=known?known.id:state.matches[0].id;
 }
 save(); renderAll(); toast("場次已刪除（還原點可回復）。");
 });
+}
+/* 事件計數同步：加事件 +1、刪事件 -1（烏龍球計對方得分） */
+var STAT_FIELD={yellow:"yellow",red:"red",sub:"subs",
+shotOnTarget:"shotsOnTarget",shotPost:"shotsPost",corner:"corners",
+offside:"offsides",save:"saves",injury:"injuries"};
+function applyEventCounter(m, ev, delta){
+var side=sideOfTeam(m, ev.teamId);
+if(side<0) return;
+if(ev.type==="goal") m.score[side]=Math.max(0,m.score[side]+delta);
+else if(ev.type==="ownGoal") m.score[1-side]=Math.max(0,m.score[1-side]+delta);
+else if(STAT_FIELD[ev.type]){
+var f=STAT_FIELD[ev.type];
+m.stats[side][f]=Math.max(0,m.stats[side][f]+delta);
+}
+}
+/* 補錄／改事件表單 */
+var eventFormEditId=null;
+function fillEventFormPlayers(){
+var m=cur();
+var teamId=$("efTeam").value;
+var team=teamById(teamId);
+var type=$("efType").value;
+var opts='<option value="">（不揀）</option>'+(team.players||[]).map(function(p){
+return '<option value="'+esc(p.id)+'">'+esc(playerLabel(p.name,p.number))+"</option>";
+}).join("");
+var prevP=$("efPlayer").value, prevS=$("efSecond").value;
+$("efPlayer").innerHTML=opts;
+$("efSecond").innerHTML=opts;
+if(prevP) $("efPlayer").value=prevP;
+if(prevS) $("efSecond").value=prevS;
+$("efSecondWrap").style.display=(type==="goal"||type==="sub")?"":"none";
+$("efSecondLabel").textContent=
+type==="sub"?"換出球員（可不揀）":"助攻球員（可不揀）";
+}
+function openEventForm(editEv){
+var m=cur();
+eventFormEditId=editEv?editEv.id:null;
+$("eventFormTitle").textContent=editEv?"✏️ 改事件（分鐘／階段／球員）":"＋ 補錄事件";
+$("efType").innerHTML=Object.keys(EVENT_TYPES).map(function(k){
+return '<option value="'+k+'">'+EVENT_TYPES[k].icon+" "+EVENT_TYPES[k].label+"</option>";
+}).join("");
+$("efTeam").innerHTML=[m.homeId,m.awayId].map(function(id){
+return '<option value="'+esc(id)+'">'+esc(teamNameOrTBD(id))+"</option>";
+}).join("");
+if(editEv){
+$("efType").value=editEv.type;
+$("efTeam").value=editEv.teamId;
+$("efPhase").value=editEv.phase;
+$("efMinute").value=String(editEv.minute||"").replace(/'$/,"");
+}else{
+$("efType").value="goal";
+$("efTeam").value=m.homeId;
+$("efPhase").value=m.phase;
+var ml=minuteLabel(m);
+$("efMinute").value=ml==="—"?"":ml.replace(/'$/,"");
+}
+$("efPlayer").innerHTML=""; $("efSecond").innerHTML="";
+fillEventFormPlayers();
+if(editEv){
+$("efPlayer").value=editEv.playerId||"";
+$("efSecond").value=editEv.type==="sub"?(editEv.subOutPlayerId||""):(editEv.assistPlayerId||"");
+}
+$("eventFormBack").classList.add("open");
+}
+function closeEventForm(){
+$("eventFormBack").classList.remove("open");
+eventFormEditId=null;
+}
+function saveEventForm(){
+var m=cur();
+var type=$("efType").value, teamId=$("efTeam").value;
+var phase=$("efPhase").value;
+var minuteRaw=$("efMinute").value.trim().replace(/'$/,"");
+if(!/^\d{1,3}(\+\d{1,2})?$/.test(minuteRaw)){
+toast("請輸入正確分鐘，例：23 或 45+2。"); $("efMinute").focus(); return;
+}
+var minute=minuteRaw+"'";
+var side=sideOfTeam(m, teamId);
+if(side<0){ toast("隊伍不在本場。"); return; }
+var team=teamById(teamId);
+var p=$("efPlayer").value?findPlayer(teamId,$("efPlayer").value):null;
+var second=$("efSecond").value?findPlayer(teamId,$("efSecond").value):null;
+pushUndo(m);
+var ev;
+if(eventFormEditId){
+ev=m.events.filter(function(e){return e.id===eventFormEditId;})[0];
+if(!ev){ closeEventForm(); return; }
+applyEventCounter(m, ev, -1);
+ev.type=type; ev.teamId=teamId; ev.teamName=team.name;
+ev.phase=phase; ev.minute=minute;
+applyEventCounter(m, ev, 1);
+}else{
+ev=addEvent(m, side, type);
+ev.phase=phase; ev.minute=minute;
+applyEventCounter(m, ev, 1);
+}
+ev.playerId=p?p.id:null; ev.playerName=p?p.name:""; ev.playerNumber=p?p.number:null;
+if(type==="goal"){
+ev.assistPlayerId=second?second.id:null;
+ev.assistName=second?second.name:"";
+ev.assistNumber=second?second.number:null;
+ev.subOutPlayerId=null; ev.subOutName=""; ev.subOutNumber=null;
+}else if(type==="sub"){
+ev.subOutPlayerId=second?second.id:null;
+ev.subOutName=second?second.name:"";
+ev.subOutNumber=second?second.number:null;
+ev.assistPlayerId=null; ev.assistName=""; ev.assistNumber=null;
+}else{
+ev.assistPlayerId=null; ev.assistName=""; ev.assistNumber=null;
+ev.subOutPlayerId=null; ev.subOutName=""; ev.subOutNumber=null;
+}
+/* 補錄事件按分鐘排序插入時間軸 */
+m.events.sort(function(a,b){
+var na=minuteNumber(a), nb=minuteNumber(b);
+if(na==null&&nb==null) return a.at-b.at;
+if(na==null) return 1;
+if(nb==null) return -1;
+return na-nb||a.at-b.at;
+});
+var twoYellows=checkTwoYellows(m, ev);
+var wasEdit=!!eventFormEditId;
+closeEventForm();
+save(); renderAll();
+if(!twoYellows)
+toast(wasEdit?"✏️ 事件已更新。":"＋ 已補錄事件："+eventLine(ev));
 }
 function changeScore(m, side, d, promptPlayer){
 if(d<0 && m.score[side]<=0){ toast("比分已經係 0。"); return false;}
@@ -2806,6 +3673,14 @@ case "timer-reset": timerReset(); break;
 case "phase": switchPhase(btn.dataset.phase); break;
 case "swap-sides": swapSides(); break;
 case "undo": doUndo(); break;
+case "redo": doRedo(); break;
+case "timer-mode":
+m.timer.mode=m.timer.mode==="up"?"down":"up";
+save(); renderBoard();
+toast(m.timer.mode==="up"
+?"⬆ 正計時：由階段起點向上數（下半場由 "+durationMin(m)+":00 起），補時繼續數；事件分鐘照樣準確。"
+:"⬇ 倒數模式：顯示剩餘時間，補時顯示 "+phaseEndMin(m)+"+1 起計。");
+break;
 case "fullscreen": openFs(); break;
 case "fs-exit": closeFs(); break;
 case "fs-lock": setFsLock(!fsLocked); break;
@@ -2836,7 +3711,86 @@ closeChoice(); if(ccb) ccb(cidx); break;
 case "choice-cancel": closeChoice(); break;
 case "player-pick": assignPlayerToEvent(btn.dataset.id); break;
 case "player-clear": assignPlayerToEvent(null); break;
-case "player-skip": closePlayerPicker(); break;
+case "player-skip": skipPlayerPicker(); break;
+case "event-assist": {
+var aev=m.events.filter(function(e){return e.id===btn.dataset.id;})[0];
+if(!aev) break;
+if(!(teamById(aev.teamId).players||[]).length){
+toast("「"+teamById(aev.teamId).name+"」未有球員名單，請先到「⚙️ 隊名與備份」加球員。");
+break;
+}
+promptPlayerPicker(m,aev,"assist");
+break;
+}
+case "event-subout": {
+var soev=m.events.filter(function(e){return e.id===btn.dataset.id;})[0];
+if(!soev) break;
+if(!(teamById(soev.teamId).players||[]).length){
+toast("「"+teamById(soev.teamId).name+"」未有球員名單，請先到「⚙️ 隊名與備份」加球員。");
+break;
+}
+promptPlayerPicker(m,soev,"subOut");
+break;
+}
+case "event-manual": openEventForm(null); break;
+case "event-edit": {
+var eev=m.events.filter(function(e){return e.id===btn.dataset.id;})[0];
+if(eev) openEventForm(eev);
+break;
+}
+case "event-form-cancel": closeEventForm(); break;
+case "event-form-save": saveEventForm(); break;
+case "extra-event": {
+var ekind=btn.dataset.kind;
+pushUndo(m);
+m.stats[side][STAT_FIELD[ekind]]++;
+var xev=addEvent(m,side,ekind);
+save(); renderAll();
+promptPlayerPicker(m,xev);
+break;
+}
+case "own-goal": {
+pushUndo(m);
+m.score[1-side]++;
+var oev=addEvent(m,side,"ownGoal");
+save(); renderAll();
+toast("🙈 烏龍球："+teamById(side===0?m.awayId:m.homeId).name+" 得分，比分 "+
+m.score[0]+" - "+m.score[1]+"。");
+promptPlayerPicker(m,oev);
+break;
+}
+case "lineup-slot":
+promptLineupPicker(m, side, parseInt(btn.dataset.slot,10));
+break;
+case "lineup-png": exportLineupPNG(); break;
+case "export-player-csv": exportPlayerCSV(); break;
+case "season-sort": {
+var sk=btn.dataset.key;
+if(seasonSort.key===sk) seasonSort.dir*=-1;
+else seasonSort={key:sk, dir:(sk==="name"||sk==="team")?1:-1};
+renderSeason();
+break;
+}
+case "season-player":
+seasonSelected=seasonSelected===btn.dataset.key?null:btn.dataset.key;
+renderSeason();
+break;
+case "toggle-sound":
+if(!state.settings) state.settings={sound:true,vibrate:true};
+state.settings.sound=!state.settings.sound;
+save(); renderAlertSettings();
+if(state.settings.sound) beep(1);
+toast("🔔 提示音已"+(state.settings.sound?"開啟":"關閉")+"。");
+break;
+case "toggle-vibrate":
+if(!state.settings) state.settings={sound:true,vibrate:true};
+state.settings.vibrate=!state.settings.vibrate;
+save(); renderAlertSettings();
+if(state.settings.vibrate&&navigator.vibrate){
+try{ navigator.vibrate(180);}catch(e){}
+}
+toast("📳 震動已"+(state.settings.vibrate?"開啟（裝置支援先有效）":"關閉")+"。");
+break;
 case "event-player": {
 var pev=m.events.filter(function(e){return e.id===btn.dataset.id;})[0];
 if(!pev) break;
@@ -2878,12 +3832,7 @@ if(eIdx<0) break;
 pushUndo(m);
 var removed=m.events.splice(eIdx,1)[0];
 var rSide=sideOfTeam(m, removed.teamId);
-if(rSide>=0){
-if(removed.type==="goal") m.score[rSide]=Math.max(0,m.score[rSide]-1);
-else if(removed.type==="yellow") m.stats[rSide].yellow=Math.max(0,m.stats[rSide].yellow-1);
-else if(removed.type==="red") m.stats[rSide].red=Math.max(0,m.stats[rSide].red-1);
-else if(removed.type==="sub") m.stats[rSide].subs=Math.max(0,m.stats[rSide].subs-1);
-}
+applyEventCounter(m, removed, -1);
 save(); renderAll();
 toast("已刪除事件，"+(rSide>=0?"對應計數已同步扣回。":"該隊不在本場，只刪事件。"));
 break;
@@ -2940,7 +3889,7 @@ break;
 }
 case "reset-match":
 confirmBox("重置本場",
-"確定重置本場？比分、半場比分、事件、黃紅牌、換人、12碼、埋門、符號同罰球次數全部清零，階段回到上半場，計時回到設定時長；隊名、場次日期／時間／場地保留。如已儲存，積分榜會移除本場。"+
+"確定重置本場？比分、半場比分、事件、黃紅牌、換人、12碼、埋門、符號同罰球次數全部清零，階段回到上半場，計時回到設定時長；隊名、陣容、場次日期／時間／場地保留。如已儲存，積分榜會移除本場。"+
 (m.koRound?"淘汰賽重置會清除晉級／冠軍結果（下一輪未開賽的話，晉級隊會變回待定）。":"")+
 "重置前會自動留還原點。",
 "重置", function(){
@@ -2954,6 +3903,8 @@ fresh.koRound=m.koRound; fresh.koSlot=m.koSlot;
 fresh.koNextMatchId=m.koNextMatchId; fresh.koNextSide=m.koNextSide;
 fresh.timer.durationSec=m.timer.durationSec;
 fresh.timer.remainingSec=m.timer.durationSec;
+fresh.timer.mode=m.timer.mode||"down";
+fresh.lineups=m.lineups||[null,null];
 state.matches[state.matches.indexOf(m)]=fresh;
 if(m.koRound==="F"&&state.knockout) state.knockout.championId=null;
 if(oldWinner&&m.koNextMatchId){
@@ -3057,7 +4008,7 @@ var restored=null;
 try{ restored=normalizeState(JSON.parse(snap.data));}catch(e){}
 if(!restored){ toast("⚠️ 還原點資料損壞，回復唔到。"); return;}
 takeSnapshot("回復還原點前自動快照（回復到 "+fmtDateTime(snap.at)+"）");
-state=restored; undoStacks={};
+state=restored; undoStacks={}; redoStacks={};
 reviveTimers(state);
 save(); renderAll(); switchTab("score");
 toast("↩ 已回復到 "+fmtDateTime(snap.at)+" 嘅還原點。");
@@ -3124,6 +4075,25 @@ document.addEventListener("change", function(ev){
 var el=ev.target, m=cur();
 if(el.id==="matchSelect"){
 state.currentMatchId=el.value; save(); renderAll();
+}else if(el.id==="efTeam"||el.id==="efType"){
+fillEventFormPlayers();
+}else if(el.id==="minPlayInput"){
+var mp=Math.max(0,Math.min(200,parseInt(el.value,10)||0));
+state.minPlayMinutes=mp; el.value=mp;
+save(); renderLineup();
+toast(mp>0?"⚠️ 公平上場提示：上陣少於 "+mp+" 分鐘的球員會橙色標示。":"公平上場提示已關閉。");
+}else if(el.classList.contains("formation-select")){
+var fside=parseInt(el.dataset.side,10);
+var flu=ensureLineup(m, fside);
+pushUndo(m);
+var oldSlots=flu.slots.slice();
+flu.formation=el.value;
+var total=formationSlots(el.value).length;
+flu.slots=[];
+for(var fi=0;fi<total;fi++) flu.slots.push(oldSlots[fi]||null);
+save(); renderAll();
+toast("👥 "+teamById(fside===0?m.homeId:m.awayId).name+" 陣式改為 "+el.value+
+"（"+total+" 人），已揀球員按位置保留。");
 }else if(el.id==="koSize"){
 renderKnockout();
 }else if(el.id==="yellowThreshold"){
@@ -3202,10 +4172,12 @@ else{ mm.homeId=mm.awayId; mm.awayId=el.value;}
 /* 互換位置時比分統計跟隊走 */
 mm.score=[mm.score[1],mm.score[0]];
 mm.stats=[mm.stats[1],mm.stats[0]];
+if(mm.lineups) mm.lineups=[mm.lineups[1],mm.lineups[0]];
 if(mm.halfScore) mm.halfScore=[mm.halfScore[1],mm.halfScore[0]];
 toast("主客隊相同，已自動互換，比分統計跟隊走。");
 }else{
 if(side===0) mm.homeId=el.value; else mm.awayId=el.value;
+if(mm.lineups) mm.lineups[side]=null;
 }
 save(); renderAll();
 }else if(el.id==="importFile"){
@@ -3221,7 +4193,7 @@ confirmBox("匯入還原",
 "確定用「"+file.name+"」覆蓋目前全部資料（"+s.teams.length+" 隊、"+s.matches.length+" 場）？目前資料將被取代，匯入前會自動留還原點。",
 "覆蓋還原", function(){
 takeSnapshot("匯入 JSON 前自動快照");
-state=s; undoStacks={};
+state=s; undoStacks={}; redoStacks={};
 reviveTimers(state);
 save(); renderAll(); switchTab("score");
 toast("✅ 已還原備份資料（匯入前狀態在還原點）。");
@@ -3246,7 +4218,7 @@ var abtn=document.querySelector('[data-action="add-player"][data-team="'+ev.targ
 if(abtn) abtn.click();
 }
 if(ev.key==="Escape"){
-closeModal(); closeChoice(); closePlayerPicker();
+closeModal(); closeChoice(); closePlayerPicker(); closeEventForm();
 $("shareBack").classList.remove("open");
 if($("reportBack").classList.contains("open")) closeReport();
 else if($("fsBoard").classList.contains("open") &&!document.fullscreenElement) closeFs();
